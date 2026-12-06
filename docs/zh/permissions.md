@@ -2,7 +2,7 @@
 
 插件在 manifest 的 `permissions` 里列出要的权限。安装时，用户看到每个权限做什么，勾选同意了才能装。
 
-插件要 Hindsight 0.10.0 或更新的版本。这一页的权限都从 0.10.0 开始有，以后新加的会写明从哪个版本开始。
+插件要 Backglance 0.10.0 或更新的版本。这一页的权限都从 0.10.0 开始有，以后新加的会写明从哪个版本开始。
 
 ## 全部权限
 
@@ -51,12 +51,12 @@ manifest 通不过检查就装不上：
 
 | 什么时候 | 报错 |
 |---|---|
-| 这个版本的 Hindsight 不认识这个权限 | `plugin unknown permission: <权限名>` |
+| 这个版本的 Backglance 不认识这个权限 | `plugin unknown permission: <权限名>` |
 | 少了「要和谁一起申请」里的那个 | `plugin manifest: <权限名> needs <它要的权限>` |
 | 有 `stats.read` 却没有范围 | `plugin manifest: stats.read needs one of stats.today, stats.week, stats.month, stats.history` |
 | 有 `focus.changed`，`runs_in_background` 却不是 `true` | `plugin manifest: focus.changed needs runs_in_background` |
 
-- 用了新版本才有的权限，在旧版 Hindsight 上装不上，用户要先更新 Hindsight。比如要 `notifications.sound` 的插件，在 0.10.0 上装不上。
+- 用了新版本才有的权限，在旧版 Backglance 上装不上，用户要先更新 Backglance。比如要 `notifications.sound` 的插件，在 0.10.0 上装不上。
 - 调用方法时缺权限，`hindsight.call()` 返回的 Promise reject，message 是 `plugin has no permission: <权限名>`。
 
 ## 安装时用户看到什么

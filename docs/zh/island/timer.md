@@ -15,7 +15,7 @@
 | `pausedAt` | 否 | 暂停的时间，格式同上。有它时，停在那一刻的剩余时间 |
 | `color` | 否 | 环的颜色，`#rrggbb`，不给是白色 |
 
-- Hindsight 自己倒数，插件不用每秒调一次 `island.show`。
+- Backglance 自己倒数，插件不用每秒调一次 `island.show`。
 - 暂停时再调一次 `island.show`，给计时器加上 `pausedAt`。
 - 继续时，把 `start` 和 `end` 都往后挪暂停了多久，去掉 `pausedAt`，再调一次。只挪 `end` 的话，总时长变了，环就不准。
 - 到 0 以后停在 0，等插件换内容。

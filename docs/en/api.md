@@ -1,6 +1,6 @@
 # API reference
 
-Plugins require Hindsight 0.10.0 or later. Everything on this page is available from 0.10.0 unless a later version is specified.
+Plugins require Backglance 0.10.0 or later. Everything on this page is available from 0.10.0 unless a later version is specified.
 
 ## manifest.json
 
@@ -23,7 +23,7 @@ Plugins require Hindsight 0.10.0 or later. Everything on this page is available 
 | `name` | Yes | Nonempty name shown to the user. Also used as the notification title |
 | `version` | Yes | Three numbers, such as `0.1.0`. `v0.1.0` and `0.1.0-beta` are invalid |
 | `permissions` | Yes | Requested permissions; see [Permissions](permissions.md). Use `[]` if none are needed |
-| `runs_in_background` | Yes | When `true`, Hindsight runs `background.js` for as long as Hindsight is running |
+| `runs_in_background` | Yes | When `true`, Backglance runs `background.js` for as long as Backglance is running |
 | `storage_mb` | No | Maximum size of the plugin's database in MB, from 1 to 10240. Without it, `db.execute` and `db.query` are unavailable |
 | `opens_in` | No | Default location for the page: `"main"` in the main window's sidebar, or `"window"` in a separate window. If omitted, the page does not appear in the sidebar; the user opens it from Settings in a separate window. The user can change this in Settings |
 | `window` | No | Initial size when the page first opens in a separate window. Each dimension is at least 200, with a maximum of 2560×1440. Defaults to 900×640 |

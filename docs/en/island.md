@@ -4,7 +4,7 @@ The island sits in the center of the macOS menu bar. A plugin can put a little i
 
 - Requires the `island` permission; see [Permissions](permissions.md).
 - The island exists only on macOS. On other operating systems, `island.show` still succeeds but displays nothing.
-- The plugin chooses which component goes in each position. Hindsight draws the island; the plugin cannot put its own HTML on it.
+- The plugin chooses which component goes in each position. Backglance draws the island; the plugin cannot put its own HTML on it.
 
 ## Island positions
 
@@ -91,7 +91,7 @@ Each component has its own page describing its fields, allowed positions, and li
 All components use the same color rules:
 
 - Colors must be `#rrggbb`.
-- Hindsight brightens colors that are too dark to read on the black background. A plugin can use category colors directly.
+- Backglance brightens colors that are too dark to read on the black background. A plugin can use category colors directly.
 
 ## Errors
 
@@ -106,7 +106,7 @@ All components use the same color rules:
 
 ## Version compatibility
 
-- The island is available from Hindsight 0.10.0.
-- Unknown components are skipped without an error. A new plugin using a new component on an older Hindsight simply shows less content. If both closed sides are skipped, the call fails because the island would be empty.
+- The island is available from Backglance 0.10.0.
+- Unknown components are skipped without an error. A new plugin using a new component on an older Backglance simply shows less content. If both closed sides are skipped, the call fails because the island would be empty.
 - Skipped components still count toward the limits for `open.left` and `open.right`. The same content either passes or fails validation on both old and new versions.
 - Unknown fields are ignored.
