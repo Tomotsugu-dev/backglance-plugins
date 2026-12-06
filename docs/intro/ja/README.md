@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="../../images/hindsight-logo.png" alt="Hindsight" width="140">
+  <img src="../../images/hindsight-logo.png" alt="Backglance" width="140">
 </p>
 
-<h1 align="center">Hindsight プラグイン・テーママーケット</h1>
+<h1 align="center">Backglance プラグイン・テーママーケット</h1>
 
 <p align="center">
   プラグインとテーマを探し、自分のプラグインを作り、マーケットに掲載できます。
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Tomotsugu-dev/Hindsight/releases"><img alt="Hindsight の最新リリース" src="https://img.shields.io/github/v/release/Tomotsugu-dev/Hindsight?color=blue&amp;logo=github"></a>
+  <a href="https://github.com/Tomotsugu-dev/Backglance/releases"><img alt="Backglance の最新リリース" src="https://img.shields.io/github/v/release/Tomotsugu-dev/Backglance?color=blue&amp;logo=github"></a>
   <a href="../../../LICENSE"><img alt="MIT ライセンス" src="https://img.shields.io/badge/license-MIT-green"></a>
 </p>
 
@@ -23,7 +23,7 @@
 
 ---
 
-[Hindsight](https://github.com/Tomotsugu-dev/Hindsight) のプラグインマーケットに載るプラグインの一覧です。ユーザーが「設定 → プラグイン」を開くたびに、Hindsight はこのリポジトリの `main` ブランチから [plugins.json](../../../plugins.json) と [icons/](../../../icons/) のアイコンを読み込みます。
+[Backglance](https://github.com/Tomotsugu-dev/Backglance) のプラグインマーケットに載るプラグインの一覧です。ユーザーが「設定 → プラグイン」を開くたびに、Backglance はこのリポジトリの `main` ブランチから [plugins.json](../../../plugins.json) と [icons/](../../../icons/) のアイコンを読み込みます。
 
 このリポジトリには、[テーマサイト](https://hindsight.kyosweb.com/themes/)のテーマ一覧 [themes.json](../../../themes.json) もあります。
 
@@ -42,7 +42,7 @@
 - [権限](../../en/permissions.md)：各権限で何ができるか、どの権限と一緒に申請するか、インストール時にユーザーに何が表示されるか
 - [アイランド](../../en/island.md)：macOS のメニューバーにあるアイランドにプラグインが何を表示できるか。コンポーネントごとに 1 ページ
 
-プラグインには Hindsight 0.10.0 以降が必要です。
+プラグインには Backglance 0.10.0 以降が必要です。
 
 ## プラグインを掲載する
 
@@ -50,12 +50,12 @@
 
 ## テーマ
 
-テーマで Hindsight の見た目を変えられます。[テーマサイト](https://hindsight.kyosweb.com/themes/)では、どのテーマもダウンロードする前にブラウザで試せます。ダウンロードしたら展開し、Hindsight の「設定 → 外観 → カスタムテーマ」で「テーマを読み込む」をクリックして `theme.json` を選びます。
+テーマで Backglance の見た目を変えられます。[テーマサイト](https://hindsight.kyosweb.com/themes/)では、どのテーマもダウンロードする前にブラウザで試せます。ダウンロードしたら展開し、Backglance の「設定 → 外観 → カスタムテーマ」で「テーマを読み込む」をクリックして `theme.json` を選びます。
 
-- テーマの作り方：[Write a Hindsight theme](../../en/themes.md)（英語）
+- テーマの作り方：[Write a Backglance theme](../../en/themes.md)（英語）
 - テーマの掲載方法：CONTRIBUTING.md の [Themes](../../../CONTRIBUTING.md#themes)（英語）
 
-テーマには Hindsight 0.10.2 以降が必要です。
+テーマには Backglance 0.10.2 以降が必要です。
 
 ## サードパーティのプラグイン
 

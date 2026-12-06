@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="../../images/hindsight-logo.png" alt="Hindsight" width="140">
+  <img src="../../images/hindsight-logo.png" alt="Backglance" width="140">
 </p>
 
-<h1 align="center">Tienda de plugins y temas de Hindsight</h1>
+<h1 align="center">Tienda de plugins y temas de Backglance</h1>
 
 <p align="center">
   Explora plugins y temas, crea tu propio plugin y envíalo a la tienda.
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Tomotsugu-dev/Hindsight/releases"><img alt="Última versión de Hindsight" src="https://img.shields.io/github/v/release/Tomotsugu-dev/Hindsight?color=blue&amp;logo=github"></a>
+  <a href="https://github.com/Tomotsugu-dev/Backglance/releases"><img alt="Última versión de Backglance" src="https://img.shields.io/github/v/release/Tomotsugu-dev/Backglance?color=blue&amp;logo=github"></a>
   <a href="../../../LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
 </p>
 
@@ -23,7 +23,7 @@
 
 ---
 
-La lista de plugins de la tienda de plugins de [Hindsight](https://github.com/Tomotsugu-dev/Hindsight). Cada vez que el usuario abre Ajustes → Plugins, Hindsight lee [plugins.json](../../../plugins.json) y los iconos de [icons/](../../../icons/) desde la rama `main` de este repositorio.
+La lista de plugins de la tienda de plugins de [Backglance](https://github.com/Tomotsugu-dev/Backglance). Cada vez que el usuario abre Ajustes → Plugins, Backglance lee [plugins.json](../../../plugins.json) y los iconos de [icons/](../../../icons/) desde la rama `main` de este repositorio.
 
 Este repositorio también guarda [themes.json](../../../themes.json), la lista de temas del [sitio de temas](https://hindsight.kyosweb.com/themes/).
 
@@ -42,7 +42,7 @@ La documentación para desarrolladores está disponible en [inglés](../../en/ge
 - [Permisos](../../en/permissions.md): qué permite cada permiso, con cuál debe pedirse y qué ve el usuario al instalar
 - [La isla](../../en/island.md): qué puede mostrar un plugin en la isla de la barra de menús de macOS, con una página por componente
 
-Los plugins necesitan Hindsight 0.10.0 o posterior.
+Los plugins necesitan Backglance 0.10.0 o posterior.
 
 ## Publicar un plugin
 
@@ -50,12 +50,12 @@ Los plugins y sus nuevas versiones se publican mediante pull request. Los pasos,
 
 ## Temas
 
-Un tema cambia el aspecto de Hindsight. En el [sitio de temas](https://hindsight.kyosweb.com/themes/) puedes probar cada tema en el navegador antes de descargarlo. Descomprime la descarga y, en Hindsight, abre Ajustes → Apariencia → Temas personalizados, haz clic en Importar tema y elige `theme.json`.
+Un tema cambia el aspecto de Backglance. En el [sitio de temas](https://hindsight.kyosweb.com/themes/) puedes probar cada tema en el navegador antes de descargarlo. Descomprime la descarga y, en Backglance, abre Ajustes → Apariencia → Temas personalizados, haz clic en Importar tema y elige `theme.json`.
 
-- Cómo crear un tema: [Write a Hindsight theme](../../en/themes.md) (en inglés)
+- Cómo crear un tema: [Write a Backglance theme](../../en/themes.md) (en inglés)
 - Cómo publicar un tema: [Themes](../../../CONTRIBUTING.md#themes) en CONTRIBUTING.md (en inglés)
 
-Los temas necesitan Hindsight 0.10.2 o posterior.
+Los temas necesitan Backglance 0.10.2 o posterior.
 
 ## Plugins de terceros
 

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="../../images/hindsight-logo.png" alt="Hindsight" width="140">
+  <img src="../../images/hindsight-logo.png" alt="Backglance" width="140">
 </p>
 
-<h1 align="center">Hindsight 插件、主题市场</h1>
+<h1 align="center">Backglance 插件、主题市场</h1>
 
 <p align="center">
   查找插件和主题，编写自己的插件，并提交上架。
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Tomotsugu-dev/Hindsight/releases"><img alt="Hindsight 最新版本" src="https://img.shields.io/github/v/release/Tomotsugu-dev/Hindsight?color=blue&amp;logo=github"></a>
+  <a href="https://github.com/Tomotsugu-dev/Backglance/releases"><img alt="Backglance 最新版本" src="https://img.shields.io/github/v/release/Tomotsugu-dev/Backglance?color=blue&amp;logo=github"></a>
   <a href="../../../LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/badge/license-MIT-green"></a>
 </p>
 
@@ -23,7 +23,7 @@
 
 ---
 
-[Hindsight](https://github.com/Tomotsugu-dev/Hindsight) 插件市场的插件列表。用户每次打开「设置 → 插件」时，Hindsight 从这个仓库的 `main` 分支读取 [plugins.json](../../../plugins.json) 和 [icons/](../../../icons/) 里的图标。
+[Backglance](https://github.com/Tomotsugu-dev/Backglance) 插件市场的插件列表。用户每次打开「设置 → 插件」时，Backglance 从这个仓库的 `main` 分支读取 [plugins.json](../../../plugins.json) 和 [icons/](../../../icons/) 里的图标。
 
 这个仓库也放着[主题网站](https://hindsight.kyosweb.com/themes/)的主题列表 [themes.json](../../../themes.json)。
 
@@ -37,12 +37,12 @@
 
 开发文档另有[英文版](../../en/getting-started.md)。
 
-- [写一个 Hindsight 插件](../../zh/getting-started.md)：从零写一个小插件，用 zip 装到自己的电脑上
+- [写一个 Backglance 插件](../../zh/getting-started.md)：从零写一个小插件，用 zip 装到自己的电脑上
 - [接口参考](../../zh/api.md)：manifest 的字段、方法、事件和各种上限
 - [权限](../../zh/permissions.md)：每个权限允许做什么、要和谁一起申请、安装时用户看到什么
 - [岛](../../zh/island.md)：插件能在 macOS 菜单栏的岛上显示什么，每个组件一页
 
-插件要 Hindsight 0.10.0 或更新的版本。
+插件要 Backglance 0.10.0 或更新的版本。
 
 ## 上架插件
 
@@ -50,12 +50,12 @@
 
 ## 主题
 
-主题改变 Hindsight 的样子。[主题网站](https://hindsight.kyosweb.com/themes/)上的每个主题都能先在网页里试用，再下载。下载后解压，在 Hindsight 的「设置 → 外观 → 自定义主题」里点「导入主题」，选 `theme.json`。
+主题改变 Backglance 的样子。[主题网站](https://hindsight.kyosweb.com/themes/)上的每个主题都能先在网页里试用，再下载。下载后解压，在 Backglance 的「设置 → 外观 → 自定义主题」里点「导入主题」，选 `theme.json`。
 
-- 主题文件怎么写：[写一个 Hindsight 主题](../../zh/themes.md)
+- 主题文件怎么写：[写一个 Backglance 主题](../../zh/themes.md)
 - 怎么上架主题：CONTRIBUTING.md 的 [Themes](../../../CONTRIBUTING.md#themes)（英文）
 
-主题要 Hindsight 0.10.2 或更新的版本。
+主题要 Backglance 0.10.2 或更新的版本。
 
 ## 第三方插件
 
