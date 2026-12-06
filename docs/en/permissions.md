@@ -2,7 +2,7 @@
 
 A plugin lists its requested permissions in the manifest's `permissions` field. During installation, the user sees what each permission does and must check a box to accept them.
 
-Plugins require Hindsight 0.10.0 or later. All permissions on this page are available from 0.10.0 unless a later version is specified.
+Plugins require Backglance 0.10.0 or later. All permissions on this page are available from 0.10.0 unless a later version is specified.
 
 ## All permissions
 
@@ -51,12 +51,12 @@ A manifest that fails validation cannot be installed:
 
 | Cause | Error |
 |---|---|
-| This version of Hindsight does not recognize the permission | `plugin unknown permission: <permission name>` |
+| This version of Backglance does not recognize the permission | `plugin unknown permission: <permission name>` |
 | A required companion permission is missing | `plugin manifest: <permission name> needs <required permission>` |
 | `stats.read` has no date range | `plugin manifest: stats.read needs one of stats.today, stats.week, stats.month, stats.history` |
 | `focus.changed` is present but `runs_in_background` is not `true` | `plugin manifest: focus.changed needs runs_in_background` |
 
-- A plugin requesting a permission introduced in a later version cannot be installed on an older Hindsight. For example, a plugin requesting `notifications.sound` cannot be installed on 0.10.0; the user must update Hindsight first.
+- A plugin requesting a permission introduced in a later version cannot be installed on an older Backglance. For example, a plugin requesting `notifications.sound` cannot be installed on 0.10.0; the user must update Backglance first.
 - If a method call lacks permission, the Promise returned by `hindsight.call()` rejects with `plugin has no permission: <permission name>`.
 
 ## What the user sees during installation

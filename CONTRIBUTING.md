@@ -1,6 +1,6 @@
 # Contributing
 
-This repository holds the list behind the Hindsight plugin market: [plugins.json](plugins.json) and the icons in [icons/](icons/). It also holds [themes.json](themes.json), the list behind the [theme website](https://hindsight.kyosweb.com/themes/). It holds no plugin or theme code. To list a plugin, a theme or a new version, open a pull request that changes these files.
+This repository holds the list behind the Backglance plugin market: [plugins.json](plugins.json) and the icons in [icons/](icons/). It also holds [themes.json](themes.json), the list behind the [theme website](https://hindsight.kyosweb.com/themes/). It holds no plugin or theme code. To list a plugin, a theme or a new version, open a pull request that changes these files.
 
 Anyone can submit a plugin. A plugin whose repository is not under `Tomotsugu-dev` is a third-party plugin: before installing it, the user is warned that it is not official and could leak personal information.
 
@@ -8,7 +8,7 @@ Anyone can submit a plugin. A plugin whose repository is not under `Tomotsugu-de
 
 - The plugin installs from a zip and works. See [Install it on your computer](docs/en/getting-started.md#install-it-on-your-computer).
 - Its code is in a public GitHub repository.
-- The zip is a release asset in that repository, such as `https://github.com/someone/hindsight-pomodoro/releases/download/0.1.0/hindsight-pomodoro-0.1.0.zip`.
+- The zip is a release asset in that repository, such as `https://github.com/someone/backglance-pomodoro/releases/download/0.1.0/backglance-pomodoro-0.1.0.zip`.
 
 Do not replace a zip that is already listed. Its SHA-256 would change, and every download would fail. Publish a new version instead.
 
@@ -19,18 +19,18 @@ Do not replace a zip that is already listed. Its SHA-256 would change, and every
 
    ```json
    {
-     "id": "hindsight-pomodoro",
+     "id": "backglance-pomodoro",
      "name": "Pomodoro",
      "author": "someone",
      "description": {
        "zh-CN": "25 分钟专注，5 分钟休息",
        "en": "Focus for 25 minutes, then rest for 5"
      },
-     "repo": "someone/hindsight-pomodoro",
+     "repo": "someone/backglance-pomodoro",
      "versions": [
        {
          "version": "0.1.0",
-         "url": "https://github.com/someone/hindsight-pomodoro/releases/download/0.1.0/hindsight-pomodoro-0.1.0.zip",
+         "url": "https://github.com/someone/backglance-pomodoro/releases/download/0.1.0/backglance-pomodoro-0.1.0.zip",
          "sha256": "…",
          "permissions": ["notifications", "island"],
          "storage_mb": 1
@@ -54,14 +54,14 @@ Older versions can stay in `versions`. The market offers the newest one, whateve
 
 ## plugins.json
 
-`format_version` is 2. Hindsight 0.10.2 and later read only format 2, and 0.10.0 and 0.10.1 only format 1. A version of Hindsight that cannot read the format shows an error in place of the downloadable plugins.
+`format_version` is 2. Backglance 0.10.2 and later read only format 2, and 0.10.0 and 0.10.1 only format 1. A version of Backglance that cannot read the format shows an error in place of the downloadable plugins.
 
 Each plugin:
 
 | Field | Description |
 |---|---|
 | `id` | Same as `id` in the manifest. No other plugin in the list may use it |
-| `name` | Shown in the market. Use the `name` in the manifest: after install, Hindsight shows that one |
+| `name` | Shown in the market. Use the `name` in the manifest: after install, Backglance shows that one |
 | `author` | Your name or GitHub account. Shown in the market, and in the install dialog of a third-party plugin |
 | `description` | The description in each language, from an interface language code to the text: `zh-CN`, `zh-TW`, `en`, `ja`, `pt-BR` or `es`. The market shows the interface language; without it, `en`; without `en`, the first language by code. Codes must match exactly: `zh-TW` does not fall back to `zh-CN`. Include at least `en` |
 | `repo` | Your plugin's repository, as `owner/name`. A plugin whose repository is under `Tomotsugu-dev` is official: its install dialog has no warning about third-party plugins |
@@ -77,25 +77,25 @@ Each version:
 | `permissions` | Copy from the manifest |
 | `storage_mb` | Copy from the manifest. Leave it out if the manifest has none |
 
-- The user agrees to `permissions` and `storage_mb` as written here, and the plugin gets exactly these. Hindsight does not compare them with the manifest, so a permission missing here makes the plugin's calls fail.
-- After the download, Hindsight checks the SHA-256 and the `id` and `version` in the zip's manifest. If any of them does not match, the zip is deleted.
-- The market shows `icons/<id>.png` as the plugin's icon, or the default icon if there is none. After install, Hindsight shows `icon.png` from the zip instead.
+- The user agrees to `permissions` and `storage_mb` as written here, and the plugin gets exactly these. Backglance does not compare them with the manifest, so a permission missing here makes the plugin's calls fail.
+- After the download, Backglance checks the SHA-256 and the `id` and `version` in the zip's manifest. If any of them does not match, the zip is deleted.
+- The market shows `icons/<id>.png` as the plugin's icon, or the default icon if there is none. After install, Backglance shows `icon.png` from the zip instead.
 
 To get the SHA-256 of a zip:
 
-- macOS: `shasum -a 256 hindsight-pomodoro-0.1.0.zip`
-- Windows (PowerShell): `(Get-FileHash hindsight-pomodoro-0.1.0.zip -Algorithm SHA256).Hash`
+- macOS: `shasum -a 256 backglance-pomodoro-0.1.0.zip`
+- Windows (PowerShell): `(Get-FileHash backglance-pomodoro-0.1.0.zip -Algorithm SHA256).Hash`
 
 Upper or lower case both work.
 
 ## Review
 
-A script checks each pull request that changes the list, and writes what it found as a comment on the pull request. It checks the rules on this page, and downloads each new zip to check it with the same rules as Hindsight: the SHA-256, the manifest, the permissions and the icon. Fix every problem in the comment.
+A script checks each pull request that changes the list, and writes what it found as a comment on the pull request. It checks the rules on this page, and downloads each new zip to check it with the same rules as Backglance: the SHA-256, the manifest, the permissions and the icon. Fix every problem in the comment.
 
 To run the same check before you open the pull request, commit your changes, then run this with Python 3.9 or later:
 
 ```sh
-git fetch https://github.com/Tomotsugu-dev/hindsight-plugins.git main
+git fetch https://github.com/Tomotsugu-dev/backglance-plugins.git main
 python3 scripts/check_listing.py FETCH_HEAD HEAD
 ```
 
@@ -108,11 +108,11 @@ After the merge, the plugin shows up the next time users open Settings → Plugi
 
 ## Themes
 
-The [theme website](https://hindsight.kyosweb.com/themes/) lists the themes in `themes.json`. Each theme has three buttons: Preview tries the theme in a demo of Hindsight, Homepage opens your page, and Download opens the release of the newest listed version. To make a theme, see [Write a Hindsight theme](docs/en/themes.md).
+The [theme website](https://hindsight.kyosweb.com/themes/) lists the themes in `themes.json`. Each theme has three buttons: Preview tries the theme in a demo of Backglance, Homepage opens your page, and Download opens the release of the newest listed version. To make a theme, see [Write a Backglance theme](docs/en/themes.md).
 
 ### Before you open a pull request
 
-- The theme imports into Hindsight and looks right: Settings → Appearance → Custom themes → Import theme.
+- The theme imports into Backglance and looks right: Settings → Appearance → Custom themes → Import theme.
 - The zip is a release asset in a public GitHub repository.
 - The zip holds one folder named after the theme's `id`, with `theme.json` and, if you have one, `theme.css`. The zip is at most 5 MB:
 
@@ -133,12 +133,12 @@ Do not replace a zip that is already listed. Its SHA-256 would change, and the w
    ```json
    {
      "id": "harbor",
-     "repo": "someone/hindsight-harbor",
+     "repo": "someone/backglance-harbor",
      "homepage": "https://someone.github.io/harbor/",
      "versions": [
        {
          "version": "1.0.0",
-         "url": "https://github.com/someone/hindsight-harbor/releases/download/1.0.0/harbor-1.0.0.zip",
+         "url": "https://github.com/someone/backglance-harbor/releases/download/1.0.0/harbor-1.0.0.zip",
          "sha256": "…"
        }
      ]
@@ -186,6 +186,6 @@ The same script as for plugins checks themes, see [Review](#review). It also che
 Then the maintainer checks that:
 
 - `repo` is yours;
-- the theme imports into Hindsight and looks right.
+- the theme imports into Backglance and looks right.
 
 After the merge, the theme shows up on the website within 10 minutes. The website checks the zip again every day. If the zip in the release was replaced, the website stops showing the theme.

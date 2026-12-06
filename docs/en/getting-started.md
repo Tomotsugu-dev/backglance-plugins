@@ -1,8 +1,8 @@
-# Write a Hindsight plugin
+# Write a Backglance plugin
 
-A plugin is a zip archive containing web code: HTML and JavaScript. Once installed, Hindsight runs that code in its own window. Plugins use the API provided by Hindsight to read data, receive events, and send notifications.
+A plugin is a zip archive containing web code: HTML and JavaScript. Once installed, Backglance runs that code in its own window. Plugins use the API provided by Backglance to read data, receive events, and send notifications.
 
-This guide builds a small plugin from scratch and installs it on your computer. For details of every method and event, see the [API reference](api.md). Plugins require Hindsight 0.10.0 or later.
+This guide builds a small plugin from scratch and installs it on your computer. For details of every method and event, see the [API reference](api.md). Plugins require Backglance 0.10.0 or later.
 
 ## What a plugin can do
 
@@ -18,15 +18,15 @@ Except for storing its own data, each capability requires a permission. The plug
 ## What a plugin cannot do
 
 - Access the network. Every file in the plugin has the same Content Security Policy (CSP): it can load only files in the archive and cannot make network requests.
-- Call Hindsight functions outside those listed in the [API reference](api.md).
+- Call Backglance functions outside those listed in the [API reference](api.md).
 - Read screenshots, AI daily reports, or AI chat history. Window titles and website domains require the `focus.title` permission; full URLs are never available.
-- Put its own HTML on the island. It can use only the components provided by Hindsight.
+- Put its own HTML on the island. It can use only the components provided by Backglance.
 
 ## A plugin's two scripts
 
 | | Background script `background.js` | Page `ui/index.html` |
 |---|---|---|
-| When it runs | As long as Hindsight is running, even if its main window is closed | When the user opens the page |
+| When it runs | As long as Backglance is running, even if its main window is closed | When the user opens the page |
 | Where it runs | In a Worker, without a DOM | In an iframe |
 | Calling methods | `hindsight.call()` | `hindsight.call()` after loading `../_page.js` |
 | Receiving events | `hindsight.on()` | Cannot receive events |
@@ -95,7 +95,7 @@ hindsight.on("focus.changed", (event) => {
 });
 ```
 
-- When the user leaves the computer, Hindsight sends a `focus.changed` event with `away: true`. When the user returns and focuses a window, it sends one with `away: false`.
+- When the user leaves the computer, Backglance sends a `focus.changed` event with `away: true`. When the user returns and focuses a window, it sends one with `away: false`.
 - The notification title is always the plugin's name.
 
 ### ui/index.html
@@ -109,7 +109,7 @@ hindsight.on("focus.changed", (event) => {
 <script src="page.js"></script>
 ```
 
-- Hindsight provides `../_page.js`; do not include it in the archive. It makes `hindsight.call()` available on the page. The file is at the archive's top level, so a page in `ui/` refers to it with `../`.
+- Backglance provides `../_page.js`; do not include it in the archive. It makes `hindsight.call()` available on the page. The file is at the archive's top level, so a page in `ui/` refers to it with `../`.
 - Put scripts in separate `.js` files. The CSP does not allow inline scripts or attributes such as `onclick=`.
 
 ### ui/page.js
@@ -143,19 +143,19 @@ hindsight
 1. Make a zip archive of the files in `welcome-back`:
    - macOS: `cd welcome-back && zip -r ../welcome-back-0.1.0.zip .`
    - Windows (PowerShell): `Compress-Archive -Path welcome-back\* -DestinationPath welcome-back-0.1.0.zip`
-2. In Hindsight, open Settings → Plugins. Under “Install from file,” click “Open folder,” put the zip there, and click “Refresh.”
+2. In Backglance, open Settings → Plugins. Under “Install from file,” click “Open folder,” put the zip there, and click “Refresh.”
 3. The plugin appears in the list. Review the permissions it requests and click Install.
 4. “Welcome back” appears in the sidebar. Click it to open the page.
 
 If installation fails, the list shows the reason, such as an invalid manifest field.
 
-After changing the code, install it again. The same version cannot be installed twice, so increment `version`, for example to `0.1.1`, then make a new zip and install it from the same folder. Hindsight treats it as an update. You can also uninstall the plugin first.
+After changing the code, install it again. The same version cannot be installed twice, so increment `version`, for example to `0.1.1`, then make a new zip and install it from the same folder. Backglance treats it as an update. You can also uninstall the plugin first.
 
 ## Debugging
 
 - The release build has no developer tools, so you cannot see a plugin's `console` output.
 - If `hindsight.call()` fails, its Promise rejects with an `Error` whose message explains the cause, such as a missing permission or invalid parameter. Show that message on the page while developing.
-- If the background script does not respond to Hindsight's heartbeat for about 20 seconds, for example because it is stuck in an infinite loop, Hindsight stops it. It will not restart automatically. Disable and re-enable the plugin in Settings, or restart Hindsight.
+- If the background script does not respond to Backglance's heartbeat for about 20 seconds, for example because it is stuck in an infinite loop, Backglance stops it. It will not restart automatically. Disable and re-enable the plugin in Settings, or restart Backglance.
 
 ## Publishing
 

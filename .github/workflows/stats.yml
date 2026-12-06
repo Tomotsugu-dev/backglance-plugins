@@ -1,5 +1,5 @@
 # Writes two things to the stats branch: the download count of each plugin (downloads.json), read
-# by the Hindsight plugin market, and the files of the theme website (themes/), read by the Hindsight
+# by the Backglance plugin market, and the files of the theme website (themes/), read by the Backglance
 # website. Runs once a day, and when themes.json or these scripts change on main.
 name: Stats
 

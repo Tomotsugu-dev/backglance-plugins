@@ -1,17 +1,17 @@
-# 写一个 Hindsight 主题
+# 写一个 Backglance 主题
 
-主题改变 Hindsight 的样子。一个主题是一个文件夹，里面有两个文件：
+主题改变 Backglance 的样子。一个主题是一个文件夹，里面有两个文件：
 
 | 文件 | 必须有 | 做什么 |
 |---|---|---|
 | `theme.json` | 是 | 选布局和明暗，设置公开的 CSS 变量 |
 | `theme.css` | 否 | 其他任何 CSS，能改主窗口里的任何东西 |
 
-[`theme.schema.json`](https://github.com/Tomotsugu-dev/Hindsight/blob/main/docs/design/themes/theme.schema.json) 描述 `theme.json` 的格式。[`example/`](https://github.com/Tomotsugu-dev/Hindsight/tree/main/docs/design/themes/example) 是一个完整的主题。主题要 Hindsight 0.10.2 或更新的版本。
+[`theme.schema.json`](https://github.com/Tomotsugu-dev/Backglance/blob/main/docs/design/themes/theme.schema.json) 描述 `theme.json` 的格式。[`example/`](https://github.com/Tomotsugu-dev/Backglance/tree/main/docs/design/themes/example) 是一个完整的主题。主题要 Backglance 0.10.2 或更新的版本。
 
 ## 安装主题
 
-在 Hindsight 里打开「设置 → 外观 → 自定义主题」。
+在 Backglance 里打开「设置 → 外观 → 自定义主题」。
 
 - **获取主题**：在浏览器里打开[主题网站](https://hindsight.kyosweb.com/themes/)。在那里下载主题、解压，再导入。
 - **导入主题**：选主题的 `theme.json`。同一个文件夹里有 `theme.css` 的话，也一起导入。id 相同的主题会被替换。
@@ -19,20 +19,20 @@
 
 主题文件夹是数据文件夹里的 `themes/`。默认位置：macOS 是 `~/Library/Application Support/Hindsight/themes/`，Windows 是 `%APPDATA%\Hindsight\themes\`。
 
-每次切回 Hindsight，它都会重新读主题文件夹。改的是正在用的主题时，窗口这时就显示改动。做主题最快的办法：直接改主题文件夹里的文件，再切回 Hindsight。
+每次切回 Backglance，它都会重新读主题文件夹。改的是正在用的主题时，窗口这时就显示改动。做主题最快的办法：直接改主题文件夹里的文件，再切回 Backglance。
 
-读不了的主题也会列出来，并写明原因。正在用的主题坏了或被删了，Hindsight 先显示「简约」，等主题修好再换回来。
+读不了的主题也会列出来，并写明原因。正在用的主题坏了或被删了，Backglance 先显示「简约」，等主题修好再换回来。
 
 ## theme.json
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/Tomotsugu-dev/Hindsight/main/docs/design/themes/theme.schema.json",
+  "$schema": "https://raw.githubusercontent.com/Tomotsugu-dev/Backglance/main/docs/design/themes/theme.schema.json",
   "format": 1,
   "id": "harbor",
   "name": "Harbor",
   "version": "1.0.0",
-  "author": "Hindsight",
+  "author": "Backglance",
   "description": { "en": "Slate blue on cool grey.", "zh-CN": "冷灰底色，石板蓝点缀。" },
   "layout": "card",
   "mode": "light",
@@ -50,17 +50,17 @@
 | `name` | 是 | 最多 64 个字符，不能只有空格 |
 | `version` | 是 | 三个数字，比如 `1.0.0` |
 | `author` | 否 | 最多 64 个字符 |
-| `description` | 否 | 语言代码 → 文字，比如 `"en"`、`"zh-CN"`、`"zh-TW"`、`"ja"`、`"es"`、`"pt-BR"`。Hindsight 先显示界面语言的，没有就显示 `en`，再没有就按代码排序显示第一种 |
+| `description` | 否 | 语言代码 → 文字，比如 `"en"`、`"zh-CN"`、`"zh-TW"`、`"ja"`、`"es"`、`"pt-BR"`。Backglance 先显示界面语言的，没有就显示 `en`，再没有就按代码排序显示第一种 |
 | `layout` | 否 | `card`（默认）或 `flat`。`flat` 去掉卡片的阴影，圆角更小，文字更细 |
 | `mode` | 否 | `light`（默认）或 `dark`。图表跟着它变 |
 | `tokens` | 否 | 公开变量 → CSS 值，见下文 |
-| `$schema` | 否 | 让编辑器检查这个文件。Hindsight 不读它 |
+| `$schema` | 否 | 让编辑器检查这个文件。Backglance 不读它 |
 
-Hindsight 不认识的字段会被忽略。新版本的 Hindsight 可以加字段，旧版本照样能用这个主题。
+Backglance 不认识的字段会被忽略。新版本的 Backglance 可以加字段，旧版本照样能用这个主题。
 
 ### 公开变量
 
-主题从「明亮」主题的颜色开始；写了 `"mode": "dark"` 的，从「暗色」主题的颜色开始。然后 `tokens` 改掉它写到的变量。默认值见 [`src/styles/tokens.css`](https://github.com/Tomotsugu-dev/Hindsight/blob/main/src/styles/tokens.css)。
+主题从「明亮」主题的颜色开始；写了 `"mode": "dark"` 的，从「暗色」主题的颜色开始。然后 `tokens` 改掉它写到的变量。默认值见 [`src/styles/tokens.css`](https://github.com/Tomotsugu-dev/Backglance/blob/main/src/styles/tokens.css)。
 
 | 分组 | 变量 |
 |---|---|
@@ -85,7 +85,7 @@ Hindsight 不认识的字段会被忽略。新版本的 Hindsight 可以加字�
 
 ## theme.css
 
-`theme.css` 排在 Hindsight 自己所有的 CSS 后面，所以优先级相同时，它的规则胜过内置的规则。`theme.json` 里的变量又胜过 `theme.css`。
+`theme.css` 排在 Backglance 自己所有的 CSS 后面，所以优先级相同时，它的规则胜过内置的规则。`theme.json` 里的变量又胜过 `theme.css`。
 
 选择器里用下面这些名字，它们不随版本变：
 
@@ -114,7 +114,7 @@ Hindsight 不认识的字段会被忽略。新版本的 Hindsight 可以加字�
 主窗口的限制：
 
 - `@import` 会被忽略。所有 CSS 都写在 `theme.css` 里。
-- 不能从网上加载字体。也不能从网上加载图片，Hindsight 显示图标用的两个网站除外。字体或图片要写成 `data:` 网址放进 `theme.css`，或者用电脑上装好的字体。
+- 不能从网上加载字体。也不能从网上加载图片，Backglance 显示图标用的两个网站除外。字体或图片要写成 `data:` 网址放进 `theme.css`，或者用电脑上装好的字体。
 - `theme.json` 最大 64 KB，`theme.css` 最大 512 KB，都必须是 UTF-8。
 
 ## 安全
@@ -123,7 +123,7 @@ Hindsight 不认识的字段会被忽略。新版本的 Hindsight 可以加字�
 
 ## 兼容
 
-公开变量和 `data-part` 的名字是一个承诺：Hindsight 不改它们的名字，用它们的主题就一直能用。页面上的其他东西，任何版本都可能变。
+公开变量和 `data-part` 的名字是一个承诺：Backglance 不改它们的名字，用它们的主题就一直能用。页面上的其他东西，任何版本都可能变。
 
 ## 分享主题
 

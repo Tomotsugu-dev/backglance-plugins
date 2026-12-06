@@ -15,7 +15,7 @@ The illustration shows the closed island on the left and the open island on the 
 | `pausedAt` | No | Pause time in the same format. If present, the display freezes at the time remaining then |
 | `color` | No | Ring color as `#rrggbb`; defaults to white |
 
-- Hindsight runs the countdown itself; the plugin need not call `island.show` every second.
+- Backglance runs the countdown itself; the plugin need not call `island.show` every second.
 - To pause, call `island.show` again with `pausedAt` on the timer.
 - To resume, move both `start` and `end` forward by the duration of the pause, remove `pausedAt`, and call again. Moving only `end` changes the total duration and makes the ring inaccurate.
 - At zero, the timer stays at zero until the plugin changes the content.

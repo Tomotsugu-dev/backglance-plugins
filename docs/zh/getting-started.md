@@ -1,8 +1,8 @@
-# 写一个 Hindsight 插件
+# 写一个 Backglance 插件
 
-插件是一个 zip 包，里面是网页代码：HTML 和 JavaScript。Hindsight 装上它以后，在自己的窗口里运行这些代码。插件通过 Hindsight 给的接口读数据、收事件、发通知。
+插件是一个 zip 包，里面是网页代码：HTML 和 JavaScript。Backglance 装上它以后，在自己的窗口里运行这些代码。插件通过 Backglance 给的接口读数据、收事件、发通知。
 
-这篇从零写一个插件，装到自己的电脑上。每个方法和事件的细节见 [接口参考](api.md)。插件要 Hindsight 0.10.0 或更新的版本。
+这篇从零写一个插件，装到自己的电脑上。每个方法和事件的细节见 [接口参考](api.md)。插件要 Backglance 0.10.0 或更新的版本。
 
 ## 插件能做什么
 
@@ -18,15 +18,15 @@
 ## 插件不能做什么
 
 - 不能联网。插件的每个文件都带着同一份 CSP：只能加载包里的文件，发不出任何请求。
-- 只能用 [接口参考](api.md) 里列的方法，调不了 Hindsight 的其他功能。
+- 只能用 [接口参考](api.md) 里列的方法，调不了 Backglance 的其他功能。
 - 读不到截图、AI 报告和聊天记录。窗口标题和网站域名要 `focus.title` 权限才有，完整的网址永远拿不到。
-- 不能往岛上放自己的 HTML，只能放 Hindsight 给的几种组件。
+- 不能往岛上放自己的 HTML，只能放 Backglance 给的几种组件。
 
 ## 一个插件的两份代码
 
 | | 后台脚本 `background.js` | 页面 `ui/index.html` |
 |---|---|---|
-| 什么时候运行 | Hindsight 开着就一直运行，主窗口关了也在 | 用户打开页面时 |
+| 什么时候运行 | Backglance 开着就一直运行，主窗口关了也在 | 用户打开页面时 |
 | 在哪里运行 | 一个 Worker 里，没有 DOM | 一个 iframe 里 |
 | 调方法 | `hindsight.call()` | `hindsight.call()`，要先加载 `../_page.js` |
 | 收事件 | `hindsight.on()` | 收不到 |
@@ -95,7 +95,7 @@ hindsight.on("focus.changed", (event) => {
 });
 ```
 
-- 用户离开电脑时，Hindsight 发一个 `away` 是 `true` 的 `focus.changed`。用户回来、用到某个窗口时，再发一个 `away` 是 `false` 的。
+- 用户离开电脑时，Backglance 发一个 `away` 是 `true` 的 `focus.changed`。用户回来、用到某个窗口时，再发一个 `away` 是 `false` 的。
 - 通知的标题固定是插件名。
 
 ### ui/index.html
@@ -109,7 +109,7 @@ hindsight.on("focus.changed", (event) => {
 <script src="page.js"></script>
 ```
 
-- `../_page.js` 由 Hindsight 提供，不用放进包里，加载后页面里才有 `hindsight.call()`。它的地址在包的最上层，所以从 `ui/` 里引用要加 `../`。
+- `../_page.js` 由 Backglance 提供，不用放进包里，加载后页面里才有 `hindsight.call()`。它的地址在包的最上层，所以从 `ui/` 里引用要加 `../`。
 - 脚本要写在单独的 `.js` 文件里：CSP 不允许写在 HTML 里的脚本，也不允许 `onclick=` 这类属性。
 
 ### ui/page.js
@@ -143,19 +143,19 @@ hindsight
 1. 把 `welcome-back` 里的文件打成 zip：
    - macOS：`cd welcome-back && zip -r ../welcome-back-0.1.0.zip .`
    - Windows（PowerShell）：`Compress-Archive -Path welcome-back\* -DestinationPath welcome-back-0.1.0.zip`
-2. 在 Hindsight 里打开「设置 → 插件」，在「从文件安装」里点「打开文件夹」，把 zip 放进去，再点「刷新」。
+2. 在 Backglance 里打开「设置 → 插件」，在「从文件安装」里点「打开文件夹」，把 zip 放进去，再点「刷新」。
 3. 列表里出现这个插件。看一遍它要的权限，点安装。
 4. 侧栏里出现「欢迎回来」，点开就是你的页面。
 
 装不上时，列表里写着原因，比如 manifest 哪个字段不对。
 
-改了代码要重新装。同一个版本号不能装第二次，所以先把 `version` 加一，比如改成 `0.1.1`，再打包放进同一个文件夹安装，Hindsight 会把它当成更新。也可以先卸载，再装。
+改了代码要重新装。同一个版本号不能装第二次，所以先把 `version` 加一，比如改成 `0.1.1`，再打包放进同一个文件夹安装，Backglance 会把它当成更新。也可以先卸载，再装。
 
 ## 调试
 
 - 正式版没有开发者工具，看不到插件的 `console` 输出。
 - `hindsight.call()` 失败时，它返回的 Promise 会 reject，`Error` 的 message 写着原因，比如缺哪个权限、参数哪里不对。开发时把它显示在页面上。
-- 后台脚本大约 20 秒不回应 Hindsight 的心跳就会被停掉，比如卡在死循环里。停掉以后不会自己重启：在设置里把插件关掉再打开，或者重启 Hindsight。
+- 后台脚本大约 20 秒不回应 Backglance 的心跳就会被停掉，比如卡在死循环里。停掉以后不会自己重启：在设置里把插件关掉再打开，或者重启 Backglance。
 
 ## 发布
 

@@ -1,6 +1,6 @@
 # 接口参考
 
-插件要 Hindsight 0.10.0 或更新的版本。这一页的全部内容都从 0.10.0 开始有，以后新加的会写明从哪个版本开始。
+插件要 Backglance 0.10.0 或更新的版本。这一页的全部内容都从 0.10.0 开始有，以后新加的会写明从哪个版本开始。
 
 ## manifest.json
 
@@ -23,7 +23,7 @@
 | `name` | 是 | 给用户看的名字，不能是空的。通知的标题也用它 |
 | `version` | 是 | 三段数字，比如 `0.1.0`。不能写成 `v0.1.0` 或 `0.1.0-beta` |
 | `permissions` | 是 | 要的权限，见 [权限](permissions.md)。不要权限就写 `[]` |
-| `runs_in_background` | 是 | `true` 时，Hindsight 开着就一直运行 `background.js` |
+| `runs_in_background` | 是 | `true` 时，Backglance 开着就一直运行 `background.js` |
 | `storage_mb` | 否 | 插件自己的数据库最多占多少 MB，1 到 10240。不写就不能用 `db.execute`、`db.query` |
 | `opens_in` | 否 | 页面默认在哪打开：`"main"` 在主窗口的侧栏里，`"window"` 在单独的窗口里。不写时侧栏里没有它，用户从设置里打开，在单独的窗口里。用户可以在设置里改 |
 | `window` | 否 | 页面第一次在单独的窗口里打开时的大小。每边至少 200，最大 2560×1440。不写是 900×640 |

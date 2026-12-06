@@ -2,7 +2,7 @@
 
 Compares the files at <head> with the files at the merge base of <base> and <head>, and checks only
 what the pull request changed. The zips of new versions are downloaded and read with the same rules
-as Hindsight. Prints a Markdown report: the problems, which must be fixed, and what the reviewer
+as Backglance. Prints a Markdown report: the problems, which must be fixed, and what the reviewer
 still checks by hand. Exits with 1 if there are problems.
 
 Usage: python3 check_listing.py <base> <head> [--author <GitHub account>]
@@ -50,14 +50,14 @@ ICONS = "icons/"
 # A plugin whose repository is under this account is official
 OFFICIAL_ACCOUNT = "Tomotsugu-dev"
 
-# The interface languages of Hindsight
+# The interface languages of Backglance
 LANGUAGES = ("zh-CN", "zh-TW", "en", "ja", "pt-BR", "es")
 
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
 SHA256 = re.compile(r"[0-9a-fA-F]{64}")
 REPO = re.compile(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+")
 
-# The rules below are copied from Hindsight 0.10.3. When Hindsight changes one, change it here too.
+# The rules below are copied from Backglance 0.10.3. When Backglance changes one, change it here too.
 
 # src-tauri/src/plugins/manifest.rs: each permission, and the permission it must be requested with
 PERMISSIONS = {
@@ -290,7 +290,7 @@ def url_problems(version, repo):
 
 
 def permission_problems(permissions):
-    """The permission rules of Hindsight."""
+    """The permission rules of Backglance."""
     problems = []
     for p in permissions:
         if p not in PERMISSIONS:
@@ -469,7 +469,7 @@ def check_plugin_release(plugin, version, github):
 
 
 def read_plugin_zip(data):
-    """Checks a plugin zip as Hindsight installs it. Returns (manifest, icon.png or None)."""
+    """Checks a plugin zip as Backglance installs it. Returns (manifest, icon.png or None)."""
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             infos = z.infolist()
@@ -522,7 +522,7 @@ def is_enclosed(path):
 
 
 def parse_manifest(data):
-    """Reads manifest.json with the rules of Hindsight. Returns it as a dict."""
+    """Reads manifest.json with the rules of Backglance. Returns it as a dict."""
     try:
         manifest = json.loads(data.decode("utf-8"))
     except ValueError as e:
@@ -676,11 +676,11 @@ def check_theme(theme, previous, github, author, report):
                 f"{label}: these variables in `tokens` are not public, so they do nothing: "
                 f"{', '.join(code(t) for t in ignored)}."
             )
-        report.notes.append(f"Import {label} into Hindsight and look at it.")
+        report.notes.append(f"Import {label} into Backglance and look at it.")
 
 
 def read_theme_zip(data, theme_id, version, public_tokens):
-    """Checks a theme zip as Hindsight imports it. Returns the tokens that are not public."""
+    """Checks a theme zip as Backglance imports it. Returns the tokens that are not public."""
     try:
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             theme_json = read_file(z, f"{theme_id}/theme.json", MAX_JSON_BYTES)
@@ -705,7 +705,7 @@ def read_theme_zip(data, theme_id, version, public_tokens):
 
 
 def check_theme_manifest(file, theme_id, version, public_tokens):
-    """Checks theme.json with the rules of Hindsight. Returns the tokens that are not public."""
+    """Checks theme.json with the rules of Backglance. Returns the tokens that are not public."""
     if not isinstance(file, dict):
         raise Problem("theme.json is not a JSON object")
     if type(file.get("format")) is not int or file["format"] != 1:

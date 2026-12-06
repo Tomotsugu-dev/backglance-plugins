@@ -25,23 +25,23 @@ from count_downloads import count, fetch_assets, fetch_with_retries, parse_url
 THEMES_JSON_FORMAT_VERSION = 1
 INDEX_JSON_FORMAT_VERSION = 1
 
-# The format of theme.json that Hindsight reads
+# The format of theme.json that Backglance reads
 THEME_FORMAT = 1
 
-# The same limits as when Hindsight reads theme files
+# The same limits as when Backglance reads theme files
 MAX_JSON_BYTES = 64 * 1024
 MAX_CSS_BYTES = 512 * 1024
 # The zip can also have other files, such as a README
 MAX_ZIP_BYTES = 5 * 1024 * 1024
 
-# The names of the public variables are read from here. A Hindsight test makes sure that this file
-# matches PUBLIC_TOKENS in Hindsight
+# The names of the public variables are read from here. A Backglance test makes sure that this file
+# matches PUBLIC_TOKENS in Backglance
 SCHEMA_URL = (
-    "https://raw.githubusercontent.com/Tomotsugu-dev/Hindsight/main/"
+    "https://raw.githubusercontent.com/Tomotsugu-dev/Backglance/main/"
     "docs/design/themes/theme.schema.json"
 )
 
-# The same rule as for theme ids in Hindsight: lowercase letters, digits and -, 1 to 63 characters,
+# The same rule as for theme ids in Backglance: lowercase letters, digits and -, 1 to 63 characters,
 # and not starting or ending with -
 ID = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 
@@ -231,7 +231,7 @@ def check_theme_json(file, theme_id, version, public_tokens):
     """Checks theme.json and returns the fields in THEME_FIELDS. tokens keeps only public variables.
 
     Only what the website needs is checked. The full check is at PR review: import the theme into
-    Hindsight once.
+    Backglance once.
     """
     if not isinstance(file, dict):
         raise ThemeError("theme.json is not a JSON object")
@@ -345,7 +345,7 @@ def write_json(path, data):
 
 
 def fetch_public_tokens(url):
-    """Reads the names of the public variables from theme.schema.json of Hindsight."""
+    """Reads the names of the public variables from theme.schema.json of Backglance."""
     with urllib.request.urlopen(url, timeout=30) as response:
         schema = json.load(response)
     return set(schema["properties"]["tokens"]["properties"])
