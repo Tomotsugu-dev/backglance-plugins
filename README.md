@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/images/hindsight-logo.png" alt="Hindsight" width="140">
+  <img src="docs/images/hindsight-logo.png" alt="Backglance" width="140">
 </p>
 
-<h1 align="center">Hindsight Plugin and Theme Market</h1>
+<h1 align="center">Backglance Plugin and Theme Market</h1>
 
 <p align="center">
   Browse plugins and themes, build your own plugin, and submit it to the market.
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Tomotsugu-dev/Hindsight/releases"><img alt="Latest Hindsight release" src="https://img.shields.io/github/v/release/Tomotsugu-dev/Hindsight?color=blue&amp;logo=github"></a>
+  <a href="https://github.com/Tomotsugu-dev/Backglance/releases"><img alt="Latest Backglance release" src="https://img.shields.io/github/v/release/Tomotsugu-dev/Backglance?color=blue&amp;logo=github"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-green"></a>
 </p>
 
@@ -23,7 +23,7 @@
 
 ---
 
-The plugin list for the plugin market in [Hindsight](https://github.com/Tomotsugu-dev/Hindsight). Each time the user opens Settings → Plugins, Hindsight reads [plugins.json](plugins.json) and the icons in [icons/](icons/) from the `main` branch of this repository.
+The plugin list for the plugin market in [Backglance](https://github.com/Tomotsugu-dev/Backglance). Each time the user opens Settings → Plugins, Backglance reads [plugins.json](plugins.json) and the icons in [icons/](icons/) from the `main` branch of this repository.
 
 This repository also holds [themes.json](themes.json), the theme list of the [theme website](https://hindsight.kyosweb.com/themes/).
 
@@ -42,7 +42,7 @@ The developer docs are available in [English](docs/en/getting-started.md) and [�
 - [Permissions](docs/en/permissions.md): what each permission allows, what it must be requested with, and what the user sees at install
 - [The island](docs/en/island.md): what a plugin can show on the island in the macOS menu bar, with a page for each component
 
-Plugins need Hindsight 0.10.0 or later.
+Plugins need Backglance 0.10.0 or later.
 
 ## Submit a plugin
 
@@ -50,12 +50,12 @@ Plugins and new versions are listed by pull request. See [CONTRIBUTING.md](CONTR
 
 ## Themes
 
-A theme changes how Hindsight looks. On the [theme website](https://hindsight.kyosweb.com/themes/), you can try each theme in your browser before you download it. Unzip the download, then in Hindsight open Settings → Appearance → Custom themes, click Import theme, and choose `theme.json`.
+A theme changes how Backglance looks. On the [theme website](https://hindsight.kyosweb.com/themes/), you can try each theme in your browser before you download it. Unzip the download, then in Backglance open Settings → Appearance → Custom themes, click Import theme, and choose `theme.json`.
 
-- Make a theme: [Write a Hindsight theme](docs/en/themes.md), also in [简体中文](docs/zh/themes.md)
+- Make a theme: [Write a Backglance theme](docs/en/themes.md), also in [简体中文](docs/zh/themes.md)
 - List a theme: [Themes](CONTRIBUTING.md#themes) in CONTRIBUTING.md
 
-Themes need Hindsight 0.10.2 or later.
+Themes need Backglance 0.10.2 or later.
 
 ## Third-party plugins
 
