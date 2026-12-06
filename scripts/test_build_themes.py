@@ -259,7 +259,7 @@ class BuildTest(unittest.TestCase):
             self.assertEqual(entries, [], theme_id)
             self.assertEqual(len(warnings), 1, theme_id)
 
-    # theme.json 超过 64 KB、theme.css 超过 512 KB，和 Hindsight 一样不收
+    # theme.json 超过 64 KB、theme.css 超过 512 KB，和 Backglance 一样不收
     def test_skips_files_over_their_size_limits(self):
         cases = [
             {"description": {"en": "x" * MAX_JSON_BYTES}},
@@ -274,7 +274,7 @@ class BuildTest(unittest.TestCase):
             self.assertEqual(entries, [], list(fields))
             self.assertEqual(len(warnings), 1, list(fields))
 
-    # tokens 只留公开变量，和 Hindsight 套用主题时一样
+    # tokens 只留公开变量，和 Backglance 套用主题时一样
     def test_keeps_only_public_tokens(self):
         github = FakeGitHub()
         harbor = one_theme(github, tokens={"--color-accent": "#3b6e8f", "--private": "red"})

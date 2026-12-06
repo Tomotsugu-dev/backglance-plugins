@@ -154,8 +154,8 @@ class PluginTest(unittest.TestCase):
         self.assertIn("does not match `sha256`", problems[0])
         self.assertEqual(self.github.downloaded, [])
 
-    # Hindsight 装不上的包：跳出文件夹的路径、符号链接、后台运行却没有 background.js、图标不是 PNG
-    def test_reports_a_zip_that_hindsight_rejects(self):
+    # Backglance 装不上的包：跳出文件夹的路径、符号链接、后台运行却没有 background.js、图标不是 PNG
+    def test_reports_a_zip_that_backglance_rejects(self):
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, "w") as z:
             z.writestr("manifest.json", json.dumps(manifest()))
@@ -287,7 +287,7 @@ class ThemeTest(unittest.TestCase):
         self.assertIn("`--secret`", notes)
         self.assertIn("Import", notes)
 
-    # theme.json 违反 Hindsight 的规则：名字太长、变量值带分号、id 对不上
+    # theme.json 违反 Backglance 的规则：名字太长、变量值带分号、id 对不上
     def test_reports_a_theme_json_that_breaks_the_rules(self):
         cases = [
             ({"name": "x" * 65}, "longer than 64"),
