@@ -31,7 +31,7 @@
 
 | アイコン | プラグイン | できること | ソース |
 |---|---|---|---|
-| <img src="../../../icons/hindsight-focus.png" alt="" width="28"> | Focus | 作業のリズムに合わせて時間を計り、サボっているときに知らせます。アイランドに対応 | [Tomotsugu-dev/hindsight-focus](https://github.com/Tomotsugu-dev/hindsight-focus) |
+| <img src="../../../icons/hindsight-focus.png" alt="" width="28"> | Focus | 作業のリズムに合わせて時間を計り、サボっているときに知らせます。アイランドに対応 | [Tomotsugu-dev/backglance-focus](https://github.com/Tomotsugu-dev/backglance-focus) |
 
 ## プラグインを作る
 

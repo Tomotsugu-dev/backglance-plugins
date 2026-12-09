@@ -31,7 +31,7 @@ This repository also holds [themes.json](themes.json), the theme list of the [th
 
 | Icon | Plugin | What it does | Source |
 |---|---|---|---|
-| <img src="icons/hindsight-focus.png" alt="" width="28"> | Focus | Times your work to a rhythm, notifies you when you get distracted, and works with the island | [Tomotsugu-dev/hindsight-focus](https://github.com/Tomotsugu-dev/hindsight-focus) |
+| <img src="icons/hindsight-focus.png" alt="" width="28"> | Focus | Times your work to a rhythm, notifies you when you get distracted, and works with the island | [Tomotsugu-dev/backglance-focus](https://github.com/Tomotsugu-dev/backglance-focus) |
 
 ## Writing a plugin
 
