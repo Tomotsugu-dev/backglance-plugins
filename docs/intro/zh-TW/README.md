@@ -31,7 +31,7 @@
 
 | 圖示 | 外掛 | 用途 | 原始碼 |
 |---|---|---|---|
-| <img src="../../../icons/hindsight-focus.png" alt="" width="28"> | Focus | 按工作節奏計時，摸魚時提醒，支援靈動島 | [Tomotsugu-dev/hindsight-focus](https://github.com/Tomotsugu-dev/hindsight-focus) |
+| <img src="../../../icons/hindsight-focus.png" alt="" width="28"> | Focus | 按工作節奏計時，摸魚時提醒，支援靈動島 | [Tomotsugu-dev/backglance-focus](https://github.com/Tomotsugu-dev/backglance-focus) |
 
 ## 撰寫外掛
 

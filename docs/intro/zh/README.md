@@ -31,7 +31,7 @@
 
 | 图标 | 插件 | 做什么 | 源码 |
 |---|---|---|---|
-| <img src="../../../icons/hindsight-focus.png" alt="" width="28"> | Focus | 按工作节奏计时，摸鱼时提醒，支持灵动岛 | [Tomotsugu-dev/hindsight-focus](https://github.com/Tomotsugu-dev/hindsight-focus) |
+| <img src="../../../icons/hindsight-focus.png" alt="" width="28"> | Focus | 按工作节奏计时，摸鱼时提醒，支持灵动岛 | [Tomotsugu-dev/backglance-focus](https://github.com/Tomotsugu-dev/backglance-focus) |
 
 ## 写插件
 

@@ -31,7 +31,7 @@ Este repositório também guarda o [themes.json](../../../themes.json), a lista 
 
 | Ícone | Plugin | O que faz | Código |
 |---|---|---|---|
-| <img src="../../../icons/hindsight-focus.png" alt="" width="28"> | Focus | Cronometra seu trabalho no seu ritmo, avisa quando você se distrai e funciona com a ilha | [Tomotsugu-dev/hindsight-focus](https://github.com/Tomotsugu-dev/hindsight-focus) |
+| <img src="../../../icons/hindsight-focus.png" alt="" width="28"> | Focus | Cronometra seu trabalho no seu ritmo, avisa quando você se distrai e funciona com a ilha | [Tomotsugu-dev/backglance-focus](https://github.com/Tomotsugu-dev/backglance-focus) |
 
 ## Criar um plugin
 
