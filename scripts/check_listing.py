@@ -348,9 +348,10 @@ def check_plugin(plugin, previous, icon, icon_changed, github, author, report):
         label = f"{code(plugin_id)} {code(name)}"
         old = old_versions.get(name)
         if old is not None:
-            for key in ("url", "sha256", "permissions", "storage_mb"):
+            for key in ("sha256", "permissions", "storage_mb"):
                 if old.get(key) != version.get(key):
                     report.problems.append(f"{label} {already_listed(key)}")
+            check_listed_url(old, version, label, github, MAX_PLUGIN_ZIP_BYTES, report)
             continue
         try:
             manifest, icons_in_zips[name] = check_plugin_release(plugin, version, github)
@@ -430,6 +431,24 @@ def tag_of(version):
 
 def already_listed(key):
     return f"is already listed, so its `{key}` cannot change. List a new version instead"
+
+
+def check_listed_url(old, version, label, github, limit, report):
+    """Checks the `url` of a version that is already listed.
+
+    The url can change only when the repository moves: the release tag and the file name stay, and
+    the file at the new url still matches `sha256`.
+    """
+    if old.get("url") == version["url"]:
+        return
+    before, after = parse_url(old.get("url")), parse_url(version["url"])
+    if before is None or after is None or before[1:] != after[1:]:
+        report.problems.append(f"{label} {already_listed('url')}")
+        return
+    try:
+        check_release(version, github, limit)
+    except (Problem, OSError) as e:
+        report.problems.append(f"{label}: {e}")
 
 
 def check_release(version, github, limit):
@@ -660,9 +679,9 @@ def check_theme(theme, previous, github, author, report):
         label = f"{code(theme_id)} {code(version['version'])}"
         old = old_versions.get(version["version"])
         if old is not None:
-            for key in ("url", "sha256"):
-                if old.get(key) != version.get(key):
-                    report.problems.append(f"{label} {already_listed(key)}")
+            if old.get("sha256") != version.get("sha256"):
+                report.problems.append(f"{label} {already_listed('sha256')}")
+            check_listed_url(old, version, label, github, MAX_THEME_ZIP_BYTES, report)
             continue
         try:
             data = check_release(version, github, MAX_THEME_ZIP_BYTES)

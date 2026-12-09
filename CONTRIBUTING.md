@@ -52,6 +52,16 @@ Do not replace a zip that is already listed. Its SHA-256 would change, and every
 
 Older versions can stay in `versions`. The market offers the newest one, whatever the order in the file, and users can pick an older one from the menu of an installed plugin.
 
+## Moving the repository
+
+When you rename your repository or move it to another account, GitHub moves the releases with it.
+
+1. Change `repo` to the new repository.
+2. In the `url` of every listed version, change the repository. Keep the release tag and the file name.
+3. Open a pull request titled `chore: move <name> to <repo>`, such as `chore: move Pomodoro to someone/pomodoro`.
+
+The script downloads each zip from its new `url` and checks it against `sha256`. Nothing else in a listed version can change.
+
 ## plugins.json
 
 `format_version` is 2. Backglance 0.10.2 and later read only format 2, and 0.10.0 and 0.10.1 only format 1. A version of Backglance that cannot read the format shows an error in place of the downloadable plugins.
@@ -155,6 +165,8 @@ Do not replace a zip that is already listed. Its SHA-256 would change, and the w
 3. Open a pull request titled `feat: list the <name> theme <version>`, such as `feat: list the Harbor theme 1.1.0`.
 
 The website shows only the first version. Keep the older versions: their downloads count toward the theme's total.
+
+To move a theme's repository, follow [Moving the repository](#moving-the-repository) in `themes.json`.
 
 ### themes.json
 
