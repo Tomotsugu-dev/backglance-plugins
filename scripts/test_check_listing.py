@@ -22,6 +22,14 @@ class FakeGitHub(test_build_themes.FakeGitHub):
     def public_tokens(self):
         return test_build_themes.PUBLIC_TOKENS
 
+    def rename(self, old, new):
+        """仓库改名：release 文件原样搬到新名字下，标签和文件名不变。"""
+        for url in [u for u in self.files if u.startswith(f"https://github.com/{old}/")]:
+            moved_url = url.replace(f"/{old}/", f"/{new}/", 1)
+            self.files[moved_url] = self.files.pop(url)
+            self.downloads[moved_url] = self.downloads.pop(url)
+            self.digests[moved_url] = self.digests.pop(url)
+
 
 def manifest(plugin_id="hindsight-garden", version="0.1.0", **fields):
     """一个合规的 manifest.json；fields 里的字段覆盖默认值。"""
@@ -62,6 +70,16 @@ def plugin_entry(*versions, plugin_id="hindsight-garden", repo="someone/hindsigh
         "repo": repo,
         "versions": list(versions),
     }
+
+
+def moved(entry, repo):
+    """条目搬到 repo：repo 和每个版本地址里的仓库名换成新的，标签和文件名不变。"""
+    result = json.loads(json.dumps(entry))
+    old = result["repo"]
+    result["repo"] = repo
+    for version in result["versions"]:
+        version["url"] = version["url"].replace(f"/{old}/", f"/{repo}/", 1)
+    return result
 
 
 def files(plugins=(), themes=(), **others):
@@ -125,6 +143,40 @@ class PluginTest(unittest.TestCase):
 
         self.assertEqual(len(report.problems), 1)
         self.assertIn("already listed", report.problems[0])
+
+    # 仓库改名：repo 和已上架版本的地址一起换成新名字，标签、文件名、文件都没变，可以
+    def test_allows_a_listed_version_to_follow_a_renamed_repo(self):
+        garden = self.new_plugin()
+        self.github.rename(self.repo, "someone/backglance-garden")
+        renamed = moved(garden, "someone/backglance-garden")
+
+        report = check(files([garden]), files([renamed]), self.github)
+
+        self.assertEqual(report.problems, [])
+        self.assertIn("moves from", "\n".join(report.notes))
+
+    # 已上架版本的地址换了标签：不是搬仓库，文件一样也报错
+    def test_reports_a_listed_url_that_points_to_another_release(self):
+        garden = self.new_plugin()
+        changed = json.loads(json.dumps(garden))
+        changed["versions"][0]["url"] = self.github.publish(self.repo, "0.1.1", plugin_zip())
+
+        problems = check(files([garden]), files([changed]), self.github).problems
+
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("already listed", problems[0])
+
+    # 搬了仓库，但新仓库里同名的 zip 换过了：报 sha256 对不上
+    def test_reports_a_moved_version_whose_zip_differs(self):
+        garden = self.new_plugin()
+        self.github.rename(self.repo, "someone/backglance-garden")
+        renamed = moved(garden, "someone/backglance-garden")
+        self.github.replace(renamed["versions"][0]["url"], plugin_zip(icon=None))
+
+        problems = check(files([garden]), files([renamed]), self.github).problems
+
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("does not match `sha256`", problems[0])
 
     # zip 里的 manifest 和清单对不上：版本号、权限、名字
     def test_reports_a_manifest_that_differs(self):
@@ -312,6 +364,16 @@ class ThemeTest(unittest.TestCase):
 
         self.assertEqual(len(problems), 1)
         self.assertIn("first", problems[0])
+
+    # 仓库改名：主题和插件的规则一样
+    def test_allows_a_listed_version_to_follow_a_renamed_repo(self):
+        harbor = self.new_theme()
+        self.github.rename(self.repo, "someone/backglance-harbor")
+        renamed = moved(harbor, "someone/backglance-harbor")
+
+        report = check(files(themes=[harbor]), files(themes=[renamed]), self.github)
+
+        self.assertEqual(report.problems, [])
 
 
 class CssTest(unittest.TestCase):
