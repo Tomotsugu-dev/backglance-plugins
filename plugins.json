@@ -13,11 +13,11 @@
         "pt-BR": "Cronometra seu trabalho no seu ritmo, avisa quando você se distrai e funciona com a ilha",
         "es": "Cronometra tu trabajo a tu ritmo, te avisa cuando te distraes y funciona con la isla"
       },
-      "repo": "Tomotsugu-dev/hindsight-focus",
+      "repo": "Tomotsugu-dev/backglance-focus",
       "versions": [
         {
           "version": "0.2.5",
-          "url": "https://github.com/Tomotsugu-dev/hindsight-focus/releases/download/0.2.5/hindsight-focus-0.2.5.zip",
+          "url": "https://github.com/Tomotsugu-dev/backglance-focus/releases/download/0.2.5/hindsight-focus-0.2.5.zip",
           "sha256": "a7f8e937a28d8ecf248d3a9c097fe4c79ee396a20298231d22a5167403f7df2c",
           "permissions": [
             "stats.read",
@@ -36,7 +36,7 @@
         },
         {
           "version": "0.2.4",
-          "url": "https://github.com/Tomotsugu-dev/hindsight-focus/releases/download/0.2.4/hindsight-focus-0.2.4.zip",
+          "url": "https://github.com/Tomotsugu-dev/backglance-focus/releases/download/0.2.4/hindsight-focus-0.2.4.zip",
           "sha256": "1f714e1759cf709e7620e88c207e43c1ae53f75e8ec87d211a79645a223944d0",
           "permissions": [
             "stats.read",
@@ -55,7 +55,7 @@
         },
         {
           "version": "0.2.1",
-          "url": "https://github.com/Tomotsugu-dev/hindsight-focus/releases/download/0.2.1/hindsight-focus-0.2.1.zip",
+          "url": "https://github.com/Tomotsugu-dev/backglance-focus/releases/download/0.2.1/hindsight-focus-0.2.1.zip",
           "sha256": "0459a781334a1a3fe31dfd0641bde73d96f9782970a1b405c1684363d7fe539c",
           "permissions": [
             "stats.read",
