@@ -100,7 +100,7 @@ Upper or lower case both work.
 
 ## Review
 
-A script checks each pull request that changes the list, and writes what it found as a comment on the pull request. It checks the rules on this page, and downloads each new zip to check it with the same rules as Backglance: the SHA-256, the manifest, the permissions and the icon. Fix every problem in the comment.
+A script checks each pull request that changes the list. To read its report, click the **Check listing** check at the bottom of the pull request. On your first pull request here, the check starts after the maintainer approves it. It checks the rules on this page, and downloads each new zip to check it with the same rules as Backglance: the SHA-256, the manifest, the permissions and the icon. Fix every problem in the report.
 
 To run the same check before you open the pull request, commit your changes, then run this with Python 3.9 or later:
 
