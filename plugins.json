@@ -16,6 +16,25 @@
       "repo": "Tomotsugu-dev/backglance-focus",
       "versions": [
         {
+          "version": "0.3.0",
+          "url": "https://github.com/Tomotsugu-dev/backglance-focus/releases/download/0.3.0/hindsight-focus-0.3.0.zip",
+          "sha256": "bf1465ca3a1f4fe3226af7a48a5d511f84075c9e9df881146822f1c99ad86dce",
+          "permissions": [
+            "stats.read",
+            "stats.today",
+            "stats.month",
+            "categories.read",
+            "super_categories.read",
+            "focus.changed",
+            "focus.app",
+            "focus.category",
+            "notifications",
+            "notifications.sound",
+            "island"
+          ],
+          "storage_mb": 1
+        },
+        {
           "version": "0.2.5",
           "url": "https://github.com/Tomotsugu-dev/backglance-focus/releases/download/0.2.5/hindsight-focus-0.2.5.zip",
           "sha256": "a7f8e937a28d8ecf248d3a9c097fe4c79ee396a20298231d22a5167403f7df2c",
