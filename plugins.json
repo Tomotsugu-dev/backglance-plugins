@@ -18,7 +18,7 @@
         {
           "version": "0.3.0",
           "url": "https://github.com/Tomotsugu-dev/backglance-focus/releases/download/0.3.0/hindsight-focus-0.3.0.zip",
-          "sha256": "0000000000004fe3226af7a48a5d511f84075c9e9df881146822f1c99ad86dce",
+          "sha256": "bf1465ca3a1f4fe3226af7a48a5d511f84075c9e9df881146822f1c99ad86dce",
           "permissions": [
             "stats.read",
             "stats.today",
