@@ -32,6 +32,9 @@ Este repositorio también guarda [themes.json](../../../themes.json), la lista d
 | Icono | Plugin | Qué hace | Código |
 |---|---|---|---|
 | <img src="../../../icons/hindsight-focus.png" alt="" width="28"> | Focus | Cronometra tu trabajo a tu ritmo, te avisa cuando te distraes y funciona con la isla | [Tomotsugu-dev/backglance-focus](https://github.com/Tomotsugu-dev/backglance-focus) |
+| <img src="../../../icons/hindsight-garden.png" alt="" width="28"> | Time Garden (时光花园) | Convierte el tiempo que pasas leyendo o programando en flores para un jardín | [Yoshino2000/hindsight-garden](https://github.com/Yoshino2000/hindsight-garden) |
+
+Los dos son plugins oficiales. El repositorio de Time Garden es de Yoshino2000, y Tomotsugu-dev es coautor.
 
 ## Crear un plugin
 
@@ -59,7 +62,7 @@ Los temas necesitan Backglance 0.10.2 o posterior.
 
 ## Plugins de terceros
 
-Cualquiera puede enviar un plugin mediante pull request. Cada plugin se revisa antes de publicarse. Un plugin cuyo repositorio no está bajo `Tomotsugu-dev` es un plugin de terceros: antes de instalarlo, se avisa al usuario de que no es oficial y de que podría filtrar información personal.
+Cualquiera puede enviar un plugin mediante pull request. Cada plugin se revisa antes de publicarse. Salvo Time Garden, un plugin cuyo repositorio no está bajo `Tomotsugu-dev` es un plugin de terceros: antes de instalarlo, se avisa al usuario de que no es oficial y de que podría filtrar información personal. Backglance solo comprueba en qué cuenta está el repositorio, así que por ahora este aviso también aparece con Time Garden.
 
 <h2 align="center">Licencia</h2>
 
