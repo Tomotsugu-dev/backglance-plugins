@@ -2,7 +2,7 @@
 
 This repository holds the list behind the Backglance plugin market: [plugins.json](plugins.json) and the icons in [icons/](icons/). It also holds [themes.json](themes.json), the list behind the [theme website](https://hindsight.kyosweb.com/themes/). It holds no plugin or theme code. To list a plugin, a theme or a new version, open a pull request that changes these files.
 
-Anyone can submit a plugin. A plugin whose repository is not under `Tomotsugu-dev` is a third-party plugin: before installing it, the user is warned that it is not official and could leak personal information.
+Anyone can submit a plugin. Apart from [Time Garden](README.md#plugins), a plugin whose repository is not under `Tomotsugu-dev` is a third-party plugin: before installing it, the user is warned that it is not official and could leak personal information.
 
 ## Before you open a pull request
 

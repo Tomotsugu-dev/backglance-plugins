@@ -32,6 +32,9 @@
 | 圖示 | 外掛 | 用途 | 原始碼 |
 |---|---|---|---|
 | <img src="../../../icons/hindsight-focus.png" alt="" width="28"> | Focus | 按工作節奏計時，摸魚時提醒，支援靈動島 | [Tomotsugu-dev/backglance-focus](https://github.com/Tomotsugu-dev/backglance-focus) |
+| <img src="../../../icons/hindsight-garden.png" alt="" width="28"> | 時光花園（时光花园） | 用看書、寫程式的時間種花，花開了就種進院子 | [Yoshino2000/hindsight-garden](https://github.com/Yoshino2000/hindsight-garden) |
+
+這兩個都是官方外掛。時光花園的儲存庫在 Yoshino2000 名下，Tomotsugu-dev 是共同作者。
 
 ## 撰寫外掛
 
@@ -59,7 +62,7 @@
 
 ## 第三方外掛
 
-任何人都可以透過 pull request 提交外掛。每個外掛都經過審核才會上架。儲存庫不在 `Tomotsugu-dev` 底下的外掛是第三方外掛：安裝前，使用者會看到提醒，說明它不是官方外掛，可能造成個人資訊外洩。
+任何人都可以透過 pull request 提交外掛。每個外掛都經過審核才會上架。除了時光花園，儲存庫不在 `Tomotsugu-dev` 底下的外掛都是第三方外掛：安裝前，使用者會看到提醒，說明它不是官方外掛，可能造成個人資訊外洩。Backglance 只看儲存庫在誰名下，所以安裝時光花園時，暫時也會看到這個提醒。
 
 <h2 align="center">授權條款</h2>
 

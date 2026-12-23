@@ -32,6 +32,9 @@
 | アイコン | プラグイン | できること | ソース |
 |---|---|---|---|
 | <img src="../../../icons/hindsight-focus.png" alt="" width="28"> | Focus | 作業のリズムに合わせて時間を計り、サボっているときに知らせます。アイランドに対応 | [Tomotsugu-dev/backglance-focus](https://github.com/Tomotsugu-dev/backglance-focus) |
+| <img src="../../../icons/hindsight-garden.png" alt="" width="28"> | 時の花園（时光花园） | 読書やプログラミングの時間で花を育て、咲いたら庭に植えます | [Yoshino2000/hindsight-garden](https://github.com/Yoshino2000/hindsight-garden) |
+
+どちらも公式プラグインです。時の花園のリポジトリは Yoshino2000 のもので、Tomotsugu-dev は共同作者です。
 
 ## プラグインを作る
 
@@ -59,7 +62,7 @@
 
 ## サードパーティのプラグイン
 
-誰でも pull request でプラグインを提出できます。すべてのプラグインは審査を経てから掲載されます。リポジトリが `Tomotsugu-dev` の下にないプラグインはサードパーティのプラグインです。インストールの前に、公式のプラグインではなく、個人情報の漏えいにつながるおそれがあるという警告がユーザーに表示されます。
+誰でも pull request でプラグインを提出できます。すべてのプラグインは審査を経てから掲載されます。時の花園を除き、リポジトリが `Tomotsugu-dev` の下にないプラグインはサードパーティのプラグインです。インストールの前に、公式のプラグインではなく、個人情報の漏えいにつながるおそれがあるという警告がユーザーに表示されます。Backglance はリポジトリがどのアカウントの下にあるかだけを見るため、今のところ時の花園でもこの警告が表示されます。
 
 <h2 align="center">ライセンス</h2>
 
