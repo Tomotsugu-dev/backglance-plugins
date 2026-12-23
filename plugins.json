@@ -121,11 +121,27 @@
       "name": "时光花园",
       "author": "Yoshino2000",
       "description": {
-        "zh-CN": "使用 Hindsight 活动累计种花，保存方案与任务记忆，查看周回顾、收藏成就和花园主题",
-        "en": "Grow flowers from Hindsight activity, save planting plans and task notes, and explore weekly reviews, achievements and garden themes"
+        "zh-CN": "用看书、编程这类时间养花，开了就自动栽进像素院子，后面还会多出小屋和大树",
+        "en": "Grow flowers with reading or coding time. Blooms fill a pixel yard, and later a shed and a tree show up"
       },
       "repo": "Yoshino2000/hindsight-garden",
       "versions": [
+        {
+          "version": "0.24.0",
+          "url": "https://github.com/Yoshino2000/hindsight-garden/releases/download/0.24.0/hindsight-garden-0.24.0.zip",
+          "sha256": "64844248a95e47613fab4eafdd8001b5e130928d9fbf0625fef261fdf715e68a",
+          "permissions": [
+            "focus.changed",
+            "focus.app",
+            "focus.title",
+            "focus.category",
+            "categories.read",
+            "super_categories.read",
+            "notifications",
+            "island"
+          ],
+          "storage_mb": 64
+        },
         {
           "version": "0.23.0",
           "url": "https://github.com/Yoshino2000/hindsight-garden/releases/download/0.23.0/hindsight-garden-0.23.0.zip",
