@@ -414,6 +414,39 @@
           "storage_mb": 4
         }
       ]
+    },
+    {
+      "id": "zhixing",
+      "name": "知行",
+      "author": "Yoshino2000",
+      "description": {
+        "zh-CN": "排任务、给任务计时，把计划和实际记录放在一起看，时间按项目汇总",
+        "zh-TW": "排任務、幫任務計時，把計畫和實際紀錄放在一起看，時間按專案彙總",
+        "en": "Plan tasks and time them, then see the plan beside what you really did. Time adds up by project",
+        "ja": "タスクを計画して時間を計り、予定と実際の記録を並べて見られます。時間はプロジェクトごとに集計"
+      },
+      "repo": "Yoshino2000/backglance-zhixing",
+      "versions": [
+        {
+          "version": "0.3.0",
+          "url": "https://github.com/Yoshino2000/backglance-zhixing/releases/download/0.3.0/zhixing-0.3.0.zip",
+          "sha256": "a65345557ab1dcc4371120bc23d655188ff26db0d2835a73f06a7050f29204dd",
+          "permissions": [
+            "stats.read",
+            "stats.history",
+            "categories.read",
+            "categories.app.read",
+            "focus.changed",
+            "focus.app",
+            "focus.category",
+            "focus.title",
+            "notifications",
+            "notifications.sound",
+            "island"
+          ],
+          "storage_mb": 256
+        }
+      ]
     }
   ]
 }
