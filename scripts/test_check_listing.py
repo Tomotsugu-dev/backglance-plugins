@@ -133,6 +133,30 @@ class PluginTest(unittest.TestCase):
             self.assertIn(text, problems)
         self.assertEqual(self.github.downloaded, [])
 
+    # 读写应用、网站分类的权限（Backglance 0.11.4 起）：和依赖的权限一起申请就通过
+    def test_allows_the_app_and_website_category_permissions(self):
+        permissions = ["categories.read", "categories.app.read", "categories.app.write",
+                       "categories.site.read", "categories.site.write"]
+        garden = self.new_plugin(plugin_zip(permissions=permissions), permissions=permissions)
+        head = files([garden], **{"icons/hindsight-garden.png": PNG})
+
+        self.assertEqual(check(files(), head, self.github).problems, [])
+
+    # 单独申请其中一个：报出它依赖哪个权限
+    def test_reports_a_category_permission_without_the_one_it_needs(self):
+        garden = self.new_plugin()
+        for name, needs in (
+            ("categories.app.read", "categories.read"),
+            ("categories.app.write", "categories.app.read"),
+            ("categories.site.read", "categories.read"),
+            ("categories.site.write", "categories.site.read"),
+        ):
+            with self.subTest(name):
+                garden["versions"][0]["permissions"] = [name]
+                problems = check(files(), files([garden]), self.github).problems
+                self.assertEqual(len(problems), 1, problems)
+                self.assertIn(f"`{name}` needs `{needs}`", problems[0])
+
     # 已上架的版本改了 sha256：报错，叫作者发新版本
     def test_reports_a_changed_listed_version(self):
         garden = self.new_plugin()
