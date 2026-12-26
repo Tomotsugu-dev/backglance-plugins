@@ -57,7 +57,7 @@ VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
 SHA256 = re.compile(r"[0-9a-fA-F]{64}")
 REPO = re.compile(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+")
 
-# The rules below are copied from Backglance 0.10.3. When Backglance changes one, change it here too.
+# The rules below are copied from Backglance 0.14.3. When Backglance changes one, change it here too.
 
 # src-tauri/src/plugins/manifest.rs: each permission, and the permission it must be requested with
 PERMISSIONS = {
@@ -68,6 +68,10 @@ PERMISSIONS = {
     "stats.history": "stats.read",
     "devices.read": None,
     "categories.read": None,
+    "categories.app.read": "categories.read",
+    "categories.app.write": "categories.app.read",
+    "categories.site.read": "categories.read",
+    "categories.site.write": "categories.site.read",
     "super_categories.read": None,
     "notifications": None,
     "notifications.sound": "notifications",
